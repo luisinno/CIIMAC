@@ -1,0 +1,53 @@
+ASxxxx Assembler V05.00  (Motorola 6809), page 1.
+Hexidecimal [16-Bits]
+
+
+
+                              1 ; Programa de ejemplo: hola.asm
+                              2 
+                              3 	.area PROG (ABS)
+                              4 
+   0100                       5 	.org 		0x100
+                              6 
+   0100 48 6F 6C 61 2C 20     7 cadena:		.ascii	"Hola, mundo."
+        6D 75 6E 64 6F 2E
+   010C 0A                    8 			.byte 	10	; salto de linea
+   010D 00                    9 			.byte	0	; fin de cadena
+                             10 
+                             11 	.globl	programa
+                             12 
+   010E                      13 programa:
+   010E 8E 01 00      [ 3]   14 	ldx 		#cadena
+   0111                      15 bucle:
+   0111 A6 80         [ 6]   16 	lda			,x+
+   0113 27 05         [ 3]   17 	beq 		acabar
+   0115 B7 FF 00      [ 5]   18 	sta			0xFF00	; Salida por pantalla
+   0118 20 F7         [ 3]   19 	bra			bucle
+   011A                      20 acabar:
+   011A 4F            [ 2]   21 	clra
+   011B B7 FF 01      [ 5]   22 	sta			0xFF01
+                             23 	
+   FFFE                      24 	.org		0xFFFE	; Vector de RESET
+   FFFE 01 0E                25 	.word		programa
+                             26 
+ASxxxx Assembler V05.00  (Motorola 6809), page 2.
+Hexidecimal [16-Bits]
+
+Symbol Table
+
+    .__.$$$.       =   2710 L   |     .__.ABS.       =   0000 G
+    .__.CPU.       =   0000 L   |     .__.H$L.       =   0001 L
+  2 acabar             011A R   |   2 bucle              0111 R
+  2 cadena             0100 R   |   2 programa           010E GR
+
+ASxxxx Assembler V05.00  (Motorola 6809), page 3.
+Hexidecimal [16-Bits]
+
+Area Table
+
+[_CSEG]
+   0 _CODE            size    0   flags C080
+   2 PROG             size    0   flags  908
+[_DSEG]
+   1 _DATA            size    0   flags C0C0
+

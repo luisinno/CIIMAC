@@ -1,0 +1,12 @@
+Compilado en un Apple M1 (AULA INFORMATICA 5)
+
+- m6809-run: m6809-run
+- AS6809 y ASLINK:
+	-	Versión: 5.0: 2009 -> as6809, aslink
+	- 	Versión: 5.5: 2023 -> as6809_55, aslink_55
+- ensambla y ensambla55
+	- Si se pone en el directorio bin hay que modificar el .\as6809 y .\aslink
+				
+				
+			
+				
